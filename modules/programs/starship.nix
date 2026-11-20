@@ -30,7 +30,7 @@
                 };
 
                 git_status = {
-                    format = "[$ahead_behind$all_status]($style)";
+                    format = "[$ahead_behind$all_status]($style) ";
 
                     diverged = "[↕](bright-black)";
                     ahead = "[↑](bright-black)";
