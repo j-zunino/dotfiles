@@ -1,6 +1,6 @@
 {inputs, ...}: let
     opencodeBaselineVersion = "1.19.5";
-    commandCodeVersion = "1.89.1";
+    commandCodeVersion = "1.93.2";
 in {
     flake.overlays.opencode-baseline = final: prev: {
         opencode-baseline = final.stdenv.mkDerivation {
@@ -45,7 +45,7 @@ in {
                 mkdir $out
                 tar xzf ${final.fetchurl {
                     url = "https://registry.npmjs.org/command-code/-/command-code-${commandCodeVersion}.tgz";
-                    hash = "sha256-w9XgsfPSh4RHahW4BB7AGBoFF7x58GuxklcIPg6X8Yc=";
+                    hash = "sha256-Gm5sdwU310fqFeSI8Bd87L6Hcln+bKitqKrE4mv0uDk=";
                 }} -C $out --strip-components=1
                 cp ${./command-code-lock.json} $out/package-lock.json
                 python3 -c "
@@ -57,7 +57,7 @@ in {
                 " $out/package.json
             '';
 
-            npmDepsHash = "sha256-3kiJ2GBobbY8nSCYPqRm1aMVVjDOiPsly7l+3vXmpx8=";
+            npmDepsHash = "sha256-v1Rwgp3pZ2cxWO0sFrm36G5vDseBSDoVkRvgJa2yzhA=";
 
             dontNpmBuild = true;
 
