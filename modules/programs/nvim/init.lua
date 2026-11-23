@@ -8,5 +8,6 @@ require("core.autocmds")
 require("core.lsp")
 
 require("silly.index")
+require("silly.react-tag")
 
 vim.cmd.colorscheme("base16")
