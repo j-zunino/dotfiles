@@ -3,10 +3,6 @@ vim.pack.add({
         src = "https://github.com/saghen/blink.cmp",
         version = vim.version.range("^v1"),
     },
-    {
-        src = "https://github.com/L3MON4D3/LuaSnip",
-        version = vim.version.range("^v2"),
-    },
     "https://github.com/rafamadriz/friendly-snippets",
 })
 
@@ -17,7 +13,6 @@ require("blink.cmp").setup({
         ["<C-k>"] = { "select_prev", "fallback" },
     },
 
-    snippets = { preset = "luasnip" },
     signature = { enabled = true },
 
     sources = {
@@ -28,6 +23,15 @@ require("blink.cmp").setup({
                 name = "LazyDev",
                 module = "lazydev.integrations.blink",
                 score_offset = 100,
+            },
+
+            snippets = {
+                opts = {
+                    extended_filetypes = {
+                        javascriptreact = { "html" },
+                        typescriptreact = { "html", "javascriptreact" },
+                    },
+                },
             },
         },
     },
