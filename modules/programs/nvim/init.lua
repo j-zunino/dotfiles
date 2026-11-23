@@ -8,3 +8,5 @@ require("core.autocmds")
 require("core.lsp")
 
 require("silly.index")
+
+vim.cmd.colorscheme("base16")
