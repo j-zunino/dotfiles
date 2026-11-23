@@ -35,8 +35,6 @@
 
         config.services.hypridle = {
             enable = true;
-            # Must match the target this repo starts in hyprland.lua, otherwise
-            # the unit has no graph to attach to.
             systemdTarget = "hyprland-session.target";
             settings = {
                 general = {
@@ -54,6 +52,8 @@
                     ++ lib.optional (config.my.idle.suspendSec != null) {
                         timeout = config.my.idle.suspendSec;
                         on-timeout = config.my.idle.suspendCommand;
+                        condition_cmd = ''! loginctl show-session $(loginctl list-sessions --no-legend --no-pager | cut -d" " -f1) -p Remote -p State --no-pager | grep -A1 "^Remote=yes" | grep -q "^State=active"'';
+                        condition_retry = 30;
                     };
             };
         };
