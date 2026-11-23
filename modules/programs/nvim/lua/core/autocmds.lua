@@ -1,7 +1,12 @@
 local api = vim.api
 
 -- Don't auto comment new line
-api.nvim_create_autocmd("BufEnter", { command = [[set formatoptions-=cro]] })
+api.nvim_create_autocmd("FileType", {
+    pattern = "*",
+    callback = function()
+        vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+    end,
+})
 
 -- Highlight on yank
 api.nvim_create_autocmd("TextYankPost", {
