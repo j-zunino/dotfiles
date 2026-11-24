@@ -12,6 +12,8 @@ return {
                     ".*Styles*",
                 },
                 classFunctions = {
+                    "cn",
+                    "cva",
                     "clsx",
                     ".*Variants*",
                     ".*Styles*",
