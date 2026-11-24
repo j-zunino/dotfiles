@@ -5,6 +5,7 @@
         stateVersion ? "24.05",
     }: {
         nixos."users-${name}" = {pkgs, ...}: {
+            system.stateVersion = stateVersion;
             users.users.${name} = {
                 isNormalUser = true;
                 extraGroups = groups;
