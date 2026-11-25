@@ -1,3 +1,5 @@
+local map = require("core.map").set
+
 local api = vim.api
 
 -- Don't auto comment new line
@@ -26,10 +28,6 @@ api.nvim_create_autocmd("BufReadPost", {
 
 api.nvim_create_autocmd("LspAttach", {
     callback = function(event)
-        local function map(keys, func, desc)
-            vim.keymap.set("n", keys, func, { buffer = event.buf, desc = desc })
-        end
-
         local buf = vim.lsp.buf
         local diagnostic = vim.diagnostic
 
@@ -43,39 +41,87 @@ api.nvim_create_autocmd("LspAttach", {
         end
 
         -- [ LSP ]
-        map("gd", buf.definition, "Goto definition")
-        map("gD", buf.declaration, "Goto declaration")
-        map("gi", buf.implementation, "Goto implementation")
-        map("<leader>rn", buf.rename, "Rename")
-        map("<leader>ca", buf.code_action, "Action")
         map(
+            "n",
+            "gd",
+            buf.definition,
+            "Goto definition",
+            { buffer = event.buf }
+        )
+        map(
+            "n",
+            "gD",
+            buf.declaration,
+            "Goto declaration",
+            { buffer = event.buf }
+        )
+        map(
+            "n",
+            "gi",
+            buf.implementation,
+            "Goto implementation",
+            { buffer = event.buf }
+        )
+        map("n", "<leader>rn", buf.rename, "Rename", { buffer = event.buf })
+        map(
+            "n",
+            "<leader>ca",
+            buf.code_action,
+            "Action",
+            { buffer = event.buf }
+        )
+        map(
+            "n",
             "<leader>cc",
             vim.lsp.document_color.color_presentation,
-            "Color presentation"
+            "Color presentation",
+            { buffer = event.buf }
         )
         map(
+            "n",
             "<leader>cu",
             code_action("source.removeUnusedImports"),
-            "Remove unused imports"
+            "Remove unused imports",
+            { buffer = event.buf }
         )
-        map("<leader>cs", code_action("source.sortImports"), "Sort imports")
         map(
+            "n",
+            "<leader>cs",
+            code_action("source.sortImports"),
+            "Sort imports",
+            { buffer = event.buf }
+        )
+        map(
+            "n",
             "<leader>co",
             code_action("source.organizeImports"),
-            "Organize imports"
+            "Organize imports",
+            { buffer = event.buf }
         )
         -- HACK: tsgo doesn't support add missing imports
-        map("<leader>ci", function()
+        map("n", "<leader>ci", function()
             buf.code_action({
                 apply = true,
                 filter = function(action)
                     return action.title:match("Add all missing imports")
                 end,
             })
-        end, "Add missing imports")
+        end, "Add missing imports", { buffer = event.buf })
 
         -- [ Diagnostics ]
-        map("<leader>e", diagnostic.open_float, "Show diagnostic")
-        map("<leader>q", diagnostic.setloclist, "Show location list")
+        map(
+            "n",
+            "<leader>e",
+            diagnostic.open_float,
+            "Show diagnostic",
+            { buffer = event.buf }
+        )
+        map(
+            "n",
+            "<leader>q",
+            diagnostic.setloclist,
+            "Show location list",
+            { buffer = event.buf }
+        )
     end,
 })

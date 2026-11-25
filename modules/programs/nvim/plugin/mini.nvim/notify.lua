@@ -1,10 +1,12 @@
 vim.notify = require("mini.notify").make_notify()
 
-vim.keymap.set("n", "<leader>n", ":lua MiniNotify.show_history()<CR>", {
-    noremap = true,
-    silent = true,
-    desc = "Show notification history",
-})
+local map = require("core.map").set
+map(
+    "n",
+    "<leader>n",
+    ":lua MiniNotify.show_history()<CR>",
+    "Show notification history"
+)
 
 local win_config = function()
     local has_statusline = vim.o.laststatus > 0

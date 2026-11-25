@@ -1,5 +1,7 @@
 vim.pack.add({ "https://github.com/nvim-mini/mini.nvim" })
 
+local map = require("core.map").set
+
 require("mini.align").setup()
 require("mini.bufremove").setup()
 require("mini.cursorword").setup()
@@ -27,17 +29,12 @@ require("mini.ai").setup({ -- https://github.com/echasnovski/mini.nvim/discussio
 })
 
 -- Bufremove
-vim.keymap.set(
-    "n",
-    "<leader>x",
-    require("mini.bufremove").delete,
-    { noremap = true, silent = true, desc = "Close buffer" }
-)
+map("n", "<leader>x", require("mini.bufremove").delete, "Close buffer")
 
 -- Diff
-vim.keymap.set("n", "<leader>Td", function()
+map("n", "<leader>Td", function()
     require("mini.diff").toggle_overlay(0)
-end, { desc = "Toggle diff", noremap = true, silent = true })
+end, "Toggle diff")
 
 -- Icons
 local dir = { hl = "Function" }

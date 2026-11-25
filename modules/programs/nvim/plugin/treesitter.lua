@@ -16,6 +16,8 @@ vim.pack.add({
     "https://github.com/axelvc/template-string.nvim",
 })
 
+local ts = require("nvim-treesitter")
+
 local parsers = {
     "c",
     "css",
@@ -30,7 +32,7 @@ local parsers = {
     "typescript",
 }
 
-require("nvim-treesitter").install(parsers)
+ts.install(parsers)
 
 local function treesitter_try_attach(buf, language)
     if not vim.treesitter.language.add(language) then
@@ -49,7 +51,7 @@ local function treesitter_try_attach(buf, language)
     end
 end
 
-local available_parsers = require("nvim-treesitter").get_available()
+local available_parsers = ts.get_available()
 vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
         local buf, filetype = args.buf, args.match
@@ -59,13 +61,12 @@ vim.api.nvim_create_autocmd("FileType", {
             return
         end
 
-        local installed_parsers =
-            require("nvim-treesitter").get_installed("parsers")
+        local installed_parsers = ts.get_installed("parsers")
 
         if vim.tbl_contains(installed_parsers, language) then
             treesitter_try_attach(buf, language)
         elseif vim.tbl_contains(available_parsers, language) then
-            require("nvim-treesitter").install(language):await(function()
+            ts.install(language):await(function()
                 treesitter_try_attach(buf, language)
             end)
         else

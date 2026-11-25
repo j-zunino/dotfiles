@@ -1,3 +1,4 @@
+local map = require("core.map").set
 local MiniPick = require("mini.pick")
 local MiniExtra = require("mini.extra")
 require("silly.icons")
@@ -68,7 +69,7 @@ vim.paste = function(lines, phase)
 end
 
 local function pick(key, name, desc)
-    vim.keymap.set("n", key, "<Cmd>Pick " .. name .. "<CR>", { desc = desc })
+    map("n", key, "<Cmd>Pick " .. name .. "<CR>", desc)
 end
 
 pick("<leader>sf", "files", "Files")

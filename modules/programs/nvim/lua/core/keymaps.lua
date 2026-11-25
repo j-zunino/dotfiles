@@ -1,12 +1,4 @@
-local map = function(mode, keys, func, desc, opts)
-    local options = vim.tbl_extend("force", {
-        noremap = true,
-        silent = true,
-        desc = desc,
-    }, opts or {})
-
-    vim.keymap.set(mode, keys, func, options)
-end
+local map = require("core.map").set
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "

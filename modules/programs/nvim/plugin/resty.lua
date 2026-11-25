@@ -3,6 +3,8 @@ vim.pack.add({
     "https://github.com/lima1909/resty.nvim",
 })
 
+local map = require("core.map").set
+
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "http", "rest", "resty" },
     callback = function()
@@ -12,17 +14,7 @@ vim.api.nvim_create_autocmd("FileType", {
             output = { body_pretty_print = true },
         })
 
-        vim.keymap.set(
-            { "n", "v" },
-            "<leader>Rs",
-            ":Resty run<CR>",
-            { desc = "Send request" }
-        )
-        vim.keymap.set(
-            "n",
-            "<leader>Rr",
-            ":Resty last<CR>",
-            { desc = "Run last request" }
-        )
+        map({ "n", "v" }, "<leader>Rs", ":Resty run<CR>", "Send request")
+        map("n", "<leader>Rr", ":Resty last<CR>", "Run last request")
     end,
 })

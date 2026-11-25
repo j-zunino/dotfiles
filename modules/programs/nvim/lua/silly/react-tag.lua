@@ -1,3 +1,5 @@
+local map = require("core.map").set
+
 local jsx_context = {
     jsx_element = true,
     jsx_fragment = true,
@@ -55,10 +57,10 @@ end
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "javascriptreact", "typescriptreact" },
     callback = function(ev)
-        vim.keymap.set("i", "/", function()
+        map("i", "/", function()
             if not expand_tag() then
                 vim.api.nvim_feedkeys("/", "n", false)
             end
-        end, { buffer = ev.buf, desc = "React component tag" })
+        end, "React component tag", { buffer = ev.buf })
     end,
 })

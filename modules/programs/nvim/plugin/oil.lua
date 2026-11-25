@@ -1,5 +1,7 @@
 vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
 
+local map = require("core.map").set
+
 require("oil").setup({
     default_file_explorer = true,
     view_options = { show_hidden = true },
@@ -9,11 +11,6 @@ require("oil").setup({
         ["<C-l>"] = "actions.select",
         ["<C-r>"] = "actions.refresh",
     },
-
-    vim.keymap.set(
-        "n",
-        "<C-e>",
-        ":Oil<CR>",
-        { noremap = true, silent = true, desc = "Open oil" }
-    ),
 })
+
+map("n", "<C-e>", ":Oil<CR>", "Open oil")
