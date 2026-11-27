@@ -1,4 +1,5 @@
 -- General
+vim.o.wrap = false
 vim.o.linebreak = true
 vim.o.scrolloff = 8
 vim.o.sidescrolloff = 24
