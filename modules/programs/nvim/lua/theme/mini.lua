@@ -1,7 +1,11 @@
 ---@param p table<string, string> palette
 ---@param set fun(groups: string[], opts: table)
 return function(p, set)
-    set({ "MiniIconsBlue" }, { fg = p.base0D })
+    set({
+        "MiniIconsBlue",
+        "MiniDiffSignChange",
+        "DiagnosticSignHint",
+    }, { fg = p.base0D })
     set({ "MiniIndentScopeSymbol" }, { fg = p.base03 })
     set({ "MiniCursorword" }, { bg = p.base01, bold = true })
 
@@ -15,4 +19,7 @@ return function(p, set)
     }, { fg = p.base0B, bold = true })
 
     set({ "MiniTablineHidden" }, { fg = p.base03 })
+
+    set({ "MiniDiffSignAdd" }, { fg = p.base0B })
+    set({ "MiniDiffSignDelete" }, { fg = p.base08 })
 end

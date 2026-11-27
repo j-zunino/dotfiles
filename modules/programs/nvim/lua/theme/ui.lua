@@ -35,7 +35,6 @@ return function(p, set)
     )
     set({ "DiagnosticSignOk" }, { fg = p.base0B })
     set({ "DiagnosticSignInfo" }, { fg = p.base0C })
-    set({ "MiniDiffSignChange", "DiagnosticSignHint" }, { fg = p.base0D })
 
     for level, color in pairs({
         Error = p.base08,
