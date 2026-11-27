@@ -3,6 +3,7 @@
 return function(p, set)
     -- UI
     set({ "NormalFloat" }, { fg = p.base05 })
+    set({ "LineNr" }, { fg = p.base05, bold = true })
     set({ "StatusLine", "StatusLineNC" }, { fg = p.base03, bg = p.base01 })
     set({
         "SignColumn",

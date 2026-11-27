@@ -24,7 +24,6 @@ vim.g.clipboard = {
 -- UI
 vim.o.number = true
 vim.o.relativenumber = true
-vim.o.cursorline = true
 vim.o.list = true
 vim.o.colorcolumn = "80"
 vim.o.signcolumn = "yes"
