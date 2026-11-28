@@ -2,10 +2,9 @@ vim.pack.add({ "https://github.com/nvim-mini/mini.nvim" })
 
 local map = require("core.map").set
 
-require("mini.align").setup()
 require("mini.bufremove").setup()
 require("mini.cursorword").setup()
-require("mini.diff").setup({ delay = { text_change = 100 } })
+require("mini.diff").setup()
 require("mini.extra").setup()
 require("mini.pairs").setup()
 require("mini.splitjoin").setup()
@@ -37,16 +36,9 @@ map("n", "<leader>Td", function()
 end, "Toggle diff")
 
 -- Icons
-local dir = { hl = "Function" }
 require("mini.icons").setup({
     require("mini.icons").mock_nvim_web_devicons(),
-    default = { directory = dir },
-    extension = { md = { glyph = "", hl = "MiniIconsGray" } },
-    file = {
-        README = { glyph = "", hl = "MiniIconsGray" },
-        ["README.md"] = { glyph = "", hl = "MiniIconsGray" },
-        ["README.txt"] = { glyph = "", hl = "MiniIconsGray" },
-    },
+    default = { directory = { hl = "Function" } },
 })
 
 -- Indentscope
@@ -54,7 +46,6 @@ require("mini.indentscope").setup({
     symbol = "│",
     options = { n_lines = 500 },
     draw = {
-        delay = 200,
         animation = require("mini.indentscope").gen_animation.none(),
         predicate = function(scope)
             return scope.border.indent > 1
