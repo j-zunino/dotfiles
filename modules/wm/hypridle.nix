@@ -41,20 +41,22 @@
                     before_sleep_cmd = "hyprctl dispatch dpms off";
                     after_sleep_cmd = "hyprctl dispatch dpms on";
                 };
-                listener =
-                    [
-                        {
-                            timeout = config.my.idle.dpmsOffSec;
-                            on-timeout = "hyprctl dispatch dpms off";
-                            on-resume = "hyprctl dispatch dpms on";
-                        }
-                    ]
-                    ++ lib.optional (config.my.idle.suspendSec != null) {
+                listener = [
+                    {
+                        timeout = config.my.idle.dpmsOffSec;
+                        on-timeout = "hyprctl dispatch dpms off";
+                        on-resume = "hyprctl dispatch dpms on";
+                    }
+                    {
                         timeout = config.my.idle.suspendSec;
                         on-timeout = config.my.idle.suspendCommand;
-                        condition_cmd = ''! loginctl show-session $(loginctl list-sessions --no-legend --no-pager | cut -d" " -f1) -p Remote -p State --no-pager | grep -A1 "^Remote=yes" | grep -q "^State=active"'';
                         condition_retry = 30;
-                    };
+                        condition_cmd = ''
+                            pgrep -f '^sshd(-session)?: [^ ]+@' > /dev/null && exit 1
+                            exit 0
+                        '';
+                    }
+                ];
             };
         };
     };
