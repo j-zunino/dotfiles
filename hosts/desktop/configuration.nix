@@ -49,6 +49,7 @@ in {
             upower
             audio
             zram
+            keyd
 
             # Shell
             ssh-server
