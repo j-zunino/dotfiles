@@ -10,17 +10,24 @@
                     main = {
                         capslock = "esc";
                         space = "overloadt(layer1, space, 200)";
-                        "rightalt+rightcontrol" = "toggle(plain)";
+                        leftbrace = "backspace"; # `´`
+                        apostrophe = "enter"; # `{`
+                    };
+
+                    altgr = {
+                        grave = "toggle(plain)"; # AltGr + |
                     };
 
                     plain = {
                         capslock = "capslock";
                         space = "space";
+                        leftbrace = "leftbrace";
+                        apostrophe = "apostrophe";
                     };
 
                     layer1 = {
                         # left hand
-                        q = "G-minus"; # \   (AltGr + ' key)
+                        q = "G-minus"; # \
                         w = "S-6"; # &
                         e = "grave"; # |
                         r = "S-4"; # $
@@ -49,6 +56,9 @@
                         semicolon = "S-dot"; # :
                         n = "S-7"; # /
                         m = "S-rightbrace"; # *
+
+                        leftbrace = "leftbrace";
+                        apostrophe = "apostrophe";
                     };
                 };
             };
