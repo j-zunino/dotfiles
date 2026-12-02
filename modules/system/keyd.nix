@@ -1,0 +1,57 @@
+{...}: {
+    flake.modules.nixos.keyd = {
+        services.keyd = {
+            enable = true;
+
+            keyboards.default = {
+                ids = ["*"];
+
+                settings = {
+                    main = {
+                        capslock = "esc";
+                        space = "overloadt(layer1, space, 200)";
+                        "rightalt+rightcontrol" = "toggle(plain)";
+                    };
+
+                    plain = {
+                        capslock = "capslock";
+                        space = "space";
+                    };
+
+                    layer1 = {
+                        # left hand
+                        q = "G-minus"; # \   (AltGr + ' key)
+                        w = "S-6"; # &
+                        e = "grave"; # |
+                        r = "S-4"; # $
+                        t = "S-3"; # #
+                        a = "S-1"; # !
+                        s = "102nd"; # <
+                        d = "S-102nd"; # >
+                        f = "S-0"; # =
+                        g = "minus"; # '
+                        z = "G-rightbrace"; # ~
+                        x = "macro(G-backslash space)"; # `
+                        c = "G-q"; # @
+                        v = "S-minus"; # ?
+                        b = "S-5"; # %
+
+                        # right hand
+                        y = "S-slash"; # _
+                        u = "apostrophe"; # {
+                        i = "backslash"; # }
+                        o = "S-apostrophe"; # [
+                        p = "S-backslash"; # ]
+                        h = "S-2"; # "
+                        j = "S-8"; # (
+                        k = "S-9"; # )
+                        l = "S-comma"; # ;
+                        semicolon = "S-dot"; # :
+                        n = "S-7"; # /
+                        m = "S-rightbrace"; # *
+                    };
+                };
+            };
+        };
+    };
+}

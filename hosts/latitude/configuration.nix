@@ -61,6 +61,7 @@ in {
             power-tlp
             power-sleep
             thermal
+            keyd
 
             # Shell
             tailscale
