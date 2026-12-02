@@ -32,7 +32,7 @@
         affinity-nix.url = "github:mrshmllow/affinity-nix";
 
         nordend = {
-            url = "github:pankaspe/nordend-fm";
+            url = "github:0rgl/nordend-fm";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 

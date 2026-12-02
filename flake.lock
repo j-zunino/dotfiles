@@ -821,15 +821,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1795519935,
-        "narHash": "sha256-cUGCq1kd6/jJWVweFq+TeTpU5PGvA/PRi9NF71e620c=",
-        "owner": "pankaspe",
+        "lastModified": 1796164519,
+        "narHash": "sha256-4WxdkV4fdDQdMvWmmdbwM1p+vIXd6fBBpqa9qTaiXbc=",
+        "owner": "0rgl",
         "repo": "nordend-fm",
-        "rev": "00a74c114350a6ed40ae14f0481d530f95d2a405",
+        "rev": "4a3c69f6b5075d017dc52bd39d82d1ef0e2f8ea4",
         "type": "github"
       },
       "original": {
-        "owner": "pankaspe",
+        "owner": "0rgl",
         "repo": "nordend-fm",
         "type": "github"
       }
