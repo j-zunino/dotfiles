@@ -26,6 +26,23 @@ api.nvim_create_autocmd("BufReadPost", {
     end,
 })
 
+-- Watch Typst and open the PDF in Zathura
+api.nvim_create_autocmd("FileType", {
+    pattern = "typst",
+    callback = function()
+        map("n", "<leader>Tt", function()
+            local file = vim.fn.expand("%:p")
+            local pdf = vim.fn.expand("%:p:r") .. ".pdf"
+
+            vim.fn.jobstart({ "typst", "watch", file }, { detach = true })
+
+            vim.defer_fn(function()
+                vim.fn.jobstart({ "zathura", pdf }, { detach = true })
+            end, 500)
+        end, "Watch Typst and open Zathura", { buffer = true })
+    end,
+})
+
 api.nvim_create_autocmd("LspAttach", {
     callback = function(event)
         local buf = vim.lsp.buf
