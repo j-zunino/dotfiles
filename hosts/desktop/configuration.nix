@@ -75,6 +75,7 @@ in {
             file-manager
             affinity
             discord
+            zathura
             spotify
             helium
             nuvio

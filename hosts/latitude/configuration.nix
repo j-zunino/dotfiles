@@ -87,6 +87,7 @@ in {
             # Programs
             file-manager
             discord
+            zathura
             helium
             nuvio
             mpv

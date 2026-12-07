@@ -43,6 +43,7 @@
                             "x-scheme-handler/https" = "zen.desktop";
                             "text/html" = "zen.desktop";
                             "application/xhtml+xml" = "zen.desktop";
+                            "application/pdf" = "org.pwmt.zathura.desktop";
                         };
                     };
                 };
