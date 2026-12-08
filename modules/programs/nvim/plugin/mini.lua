@@ -52,3 +52,15 @@ require("mini.indentscope").setup({
         end,
     },
 })
+
+-- Typst $ auto pair
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "typst",
+    callback = function(args)
+        MiniPairs.map_buf(args.buf, "i", "$", {
+            action = "closeopen",
+            pair = "$$",
+            neigh_pattern = "^[^\\]",
+        })
+    end,
+})
