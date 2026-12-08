@@ -31,10 +31,7 @@
 
         affinity-nix.url = "github:mrshmllow/affinity-nix";
 
-        nordend = {
-            url = "github:0rgl/nordend-fm";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
+        nordend.url = "github:0rgl/nordend-fm";
 
         import-tree.url = "github:vic/import-tree";
         flake-parts.url = "github:hercules-ci/flake-parts";
