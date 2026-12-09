@@ -19,10 +19,12 @@
             resizeAmount = 10;
             disableConfirmationPrompt = true;
 
+            terminal = "tmux-256color";
             extraConfig = ''
-                set-option -sa terminal-features ",xterm*:RGB"
-                set -g renumber-windows on
+                set -g default-terminal "tmux-256color"
+                set -as terminal-features ",screen-256color:RGB:usstyle"
 
+                set -g renumber-windows on
                 bind-key -n C-f new-window -n sessionizer "$HOME/dotfiles/scripts/tmux/sessionizer"
 
                 set -s set-clipboard on

@@ -25,10 +25,6 @@ return function(p, set)
 
     -- Yellow
     set({ "Character", "String" }, { fg = p.base0A })
-    set(
-        { "SpellBad", "SpellCap", "SpellLocal", "SpellRare" },
-        { fg = p.base0A, underline = true }
-    )
 
     -- Green
     set({ "@tag", "@tag.builtin", "Directory", "Function" }, { fg = p.base0B })
@@ -41,4 +37,9 @@ return function(p, set)
 
     -- Purple
     set({ "Boolean", "Float", "Number", "Special" }, { fg = p.base0E })
+
+    set({ "SpellBad", "SpellCap", "SpellLocal", "SpellRare" }, {
+        sp = p.base08,
+        undercurl = true,
+    })
 end
