@@ -5,21 +5,16 @@
             settings = {
                 add_newline = true;
                 format = lib.concatStrings [
+                    "$hostname"
                     "$directory"
                     "$git_branch"
                     "$git_status"
-                    "$hostname"
-                    "$fill"
-                    "$nix_shell"
-                    "$line_break"
                     "$character"
                 ];
 
-                fill = {symbol = " ";};
-
                 directory = {
                     format = "[$path]($style) ";
-                    style = "bold green";
+                    style = "green";
                     truncate_to_repo = false;
                     truncation_symbol = "…/";
                 };
@@ -37,8 +32,8 @@
                     behind = "[↓](bright-black)";
                     modified = "[*](bright-black)";
                     staged = "[+](bright-black)";
-                    conflicted = "[!!](bold bright-black)";
-                    untracked = "[??](bold bright-black)";
+                    conflicted = "[!!](bright-black)";
+                    untracked = "[??](bright-black)";
                     renamed = "";
                     deleted = "";
                     stashed = "";
@@ -51,16 +46,9 @@
                     style = "bright-black";
                 };
 
-                nix_shell = {
-                    symbol = " ";
-                    pure_msg = "";
-                    impure_msg = "*";
-                    format = "[$symbol$state]($style) ";
-                };
-
                 character = {
-                    success_symbol = "[>](bold green)";
-                    error_symbol = "[>](bold red)";
+                    success_symbol = "[\\$](bright-white)";
+                    error_symbol = "[\\$](bright-white)";
                     vimcmd_symbol = "[■](bright-black)";
                 };
             };
