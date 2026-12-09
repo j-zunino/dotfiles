@@ -27,4 +27,15 @@
             "hypr/overrides".source = ./hypr/overrides;
         };
     };
+
+    flake.modules.homeManager.stylix = {config, ...}: let
+        colors = config.my.colors;
+    in {
+        wayland.windowManager.hyprland.settings.config = {
+            general = {
+                col.active_border = "rgba(${colors.muted.hexNoPrefix}cc)";
+                col.inactive_border = "rgba(0,0,0,0)";
+            };
+        };
+    };
 }

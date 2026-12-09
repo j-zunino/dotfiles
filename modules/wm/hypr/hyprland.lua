@@ -15,15 +15,15 @@ hl.monitor({
 
 hl.config({
     general = {
-        border_size = 0,
+        border_size = 1,
         gaps_in = 2,
         gaps_out = 4,
         layout = "master",
     },
     decoration = {
-        inactive_opacity = 0.95,
         blur = { enabled = false },
         shadow = { enabled = false },
+        border_part_of_window = true,
     },
     input = {
         kb_layout = "latam",
