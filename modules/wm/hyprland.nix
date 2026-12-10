@@ -33,7 +33,7 @@
     in {
         wayland.windowManager.hyprland.settings.config = {
             general = {
-                col.active_border = "rgba(${colors.muted.hexNoPrefix}cc)";
+                col.active_border = "rgba(${colors.accent.hexNoPrefix}ff)";
                 col.inactive_border = "rgba(0,0,0,0)";
             };
         };

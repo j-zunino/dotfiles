@@ -15,7 +15,7 @@ hl.monitor({
 
 hl.config({
     general = {
-        border_size = 1,
+        border_size = 2,
         gaps_in = 2,
         gaps_out = 4,
         layout = "scrolling",
