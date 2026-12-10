@@ -7,8 +7,9 @@
                 ids = ["*"];
 
                 settings = {
+                    global = {overload_tap_timeout = 200;};
                     main = {
-                        capslock = "esc";
+                        capslock = "overload(control, esc)";
                         space = "overloadt(layer1, space, 200)";
                         leftbrace = "backspace"; # `´`
                         apostrophe = "enter"; # `{`
