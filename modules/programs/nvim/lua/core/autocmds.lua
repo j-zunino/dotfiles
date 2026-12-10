@@ -43,8 +43,31 @@ api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- mini.hipatterns hex colors when the LSP can't provide them
+local function sync_hex_color(bufnr)
+    local hipatterns = require("mini.hipatterns")
+    local has_lsp_colors = #vim.lsp.get_clients({
+        bufnr = bufnr,
+        method = "textDocument/documentColor",
+    }) > 0
+
+    vim.b[bufnr].minihipatterns_config = not has_lsp_colors
+            and {
+                highlighters = {
+                    hex_color = hipatterns.gen_highlighter.hex_color(),
+                },
+            }
+        or nil
+
+    -- Re-enable so the new buffer config is picked up
+    hipatterns.disable(bufnr)
+    hipatterns.enable(bufnr)
+end
+
 api.nvim_create_autocmd("LspAttach", {
     callback = function(event)
+        sync_hex_color(event.buf)
+
         local buf = vim.lsp.buf
         local diagnostic = vim.diagnostic
 
