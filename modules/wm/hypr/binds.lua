@@ -3,16 +3,12 @@ local layout = require("lib.layout")
 local media = require("lib.media")
 local window = hl.dsp.window
 
-------------------------------------------------------------------------------
--- APPS
-------------------------------------------------------------------------------
+-- Apps
 bind.map({ "Q", exec = "foot" })
 bind.map({ "F", exec = "zen" })
 bind.map({ "E", exec = "nordend" })
 
-------------------------------------------------------------------------------
--- MENU
-------------------------------------------------------------------------------
+-- Menu
 bind.map({
     "P",
     action = function()
@@ -75,9 +71,7 @@ hl.define_submap("launcher", function()
     })
 end)
 
-------------------------------------------------------------------------------
--- WINDOWS
-------------------------------------------------------------------------------
+-- Windows
 bind.map({ "C", action = window.close(), shift = true })
 
 layout.bind({ "J", master = "cyclenext", scrolling = "focus r" })
@@ -87,19 +81,29 @@ layout.bind({ "J", master = "swapnext", scrolling = "swapcol r", shift = true })
 layout.bind({ "K", master = "swapprev", scrolling = "swapcol l", shift = true })
 
 layout.bind({
-    "h",
-    master = window.resize({ x = -20, y = 0, relative = true }),
+    "H",
+    master = window.resize({ x = -40, y = 0, relative = true }),
     scrolling = "colresize -0.25",
     repeating = true,
 })
 layout.bind({
-    "l",
-    master = window.resize({ x = 20, y = 0, relative = true }),
+    "L",
+    master = window.resize({ x = 40, y = 0, relative = true }),
     scrolling = "colresize +0.25",
     repeating = true,
 })
-
-layout.bind({ "BACKSPACE", master = "swapwithmaster", shift = true })
+layout.bind({
+    "H",
+    scrolling = "colresize -0.05",
+    repeating = true,
+    shift = true,
+})
+layout.bind({
+    "L",
+    scrolling = "colresize +0.05",
+    repeating = true,
+    shift = true,
+})
 
 bind.map({
     "M",
@@ -114,23 +118,7 @@ bind.map({
 bind.map({ "mouse:272", action = window.drag(), mouse = true })
 bind.map({ "mouse:273", action = window.resize(), mouse = true })
 
-------------------------------------------------------------------------------
--- WORKSPACE
-------------------------------------------------------------------------------
-bind.map({
-    "SUPER_L",
-    action = hl.dsp.global("quickshell:workspace-show"),
-    super = false,
-    transparent = true,
-})
-
-bind.map({
-    "SUPER_L",
-    action = hl.dsp.global("quickshell:workspace-show"),
-    release = true,
-    transparent = true,
-})
-
+-- Workspaces
 for i = 1, 10 do
     local key = tostring(i % 10)
     bind.map({
@@ -148,9 +136,7 @@ end
 
 bind.map({ "N", action = layout.toggle })
 
-------------------------------------------------------------------------------
--- AUDIO & BRIGHTNESS
-------------------------------------------------------------------------------
+-- Audio & Brightness
 bind.map({
     "XF86MonBrightnessUp",
     action = media.brightness.up,
@@ -204,10 +190,7 @@ bind.map({
     submap_universal = true,
 })
 
-------------------------------------------------------------------------------
--- MISC
-------------------------------------------------------------------------------
-bind.map({ "A", exec = "handy --toggle-transcription" })
+-- Misc
 bind.map({ "C", exec = "hyprpicker -a", submap_universal = true })
 bind.map({
     "S",
