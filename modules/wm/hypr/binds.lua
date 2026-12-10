@@ -89,13 +89,13 @@ layout.bind({ "K", master = "swapprev", scrolling = "swapcol l", shift = true })
 layout.bind({
     "h",
     master = window.resize({ x = -20, y = 0, relative = true }),
-    scrolling = "colresize -0.1",
+    scrolling = "colresize -0.25",
     repeating = true,
 })
 layout.bind({
     "l",
     master = window.resize({ x = 20, y = 0, relative = true }),
-    scrolling = "colresize +0.1",
+    scrolling = "colresize +0.25",
     repeating = true,
 })
 

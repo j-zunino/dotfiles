@@ -1,12 +1,6 @@
 local host = require("lib.host")
 
 host.when("latitude", function()
-    hl.config({
-        scrolling = {
-            column_width = 0.9,
-        },
-    })
-
     hl.gesture({
         fingers = 3,
         direction = "horizontal",
