@@ -10,7 +10,11 @@ host.when("desktop", function()
     hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 
     hl.config({
-        general = { allow_tearing = true },
+        general = {
+            gaps_in = 2,
+            gaps_out = 8,
+            allow_tearing = true,
+        },
         cursor = { default_monitor = "DP-1" },
     })
 
