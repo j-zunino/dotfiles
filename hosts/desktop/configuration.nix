@@ -72,6 +72,7 @@ in {
             wm-pkgs
 
             # Programs
+            password-manager
             file-manager
             affinity
             discord

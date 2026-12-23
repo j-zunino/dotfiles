@@ -22,6 +22,8 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        bramble.url = "github:bramble-sh/bramble";
+
         hyprland.url = "github:hyprwm/Hyprland";
 
         quickshell = {
